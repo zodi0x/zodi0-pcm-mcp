@@ -475,7 +475,7 @@ export class PcmService {
     return {
       status: 'ready',
       service: 'zodi0-pcm-mcp',
-      version: '3.0.0',
+      version: '4.0.0',
       namespace: this.namespace,
       timestamp: this.nowIso(),
       schema,
@@ -3964,7 +3964,7 @@ export class PcmService {
 
       const manifest = {
         format: 'Zodi0_PCM_Namespace_Snapshot',
-        format_version: '3.0.0',
+        format_version: '4.0.0',
         schema_version: schemaStatus.current_version,
         sqlite_version: schemaStatus.sqlite_version,
         applied_migrations: schemaStatus.applied_migrations,

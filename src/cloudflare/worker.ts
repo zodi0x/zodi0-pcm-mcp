@@ -1140,7 +1140,7 @@ export class PcmDurableObject extends DurableObject<CloudflareEnv> {
           status: ok ? 'ready' : 'unavailable',
           service: 'zodi0-pcm-mcp',
           runtime: 'cloudflare-workers-durable-object-sqlite',
-          version: '3.0.0',
+          version: '4.0.0',
           schema_version: schema?.current_version ?? 0,
           tool_profile: config.toolProfile,
           admin_password_configured: Boolean(config.adminPassword),

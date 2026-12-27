@@ -1,6 +1,6 @@
 {
   "name": "zodi0-pcm-mcp",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "Zodi0 Persistent Context Manager (PCM) & Task Maxer remote + local MCP server with OAuth 2.1, PKCE, DCR, API key fallback, and durable SQLite WAL persistence.",
   "license": "MIT",
   "type": "module",

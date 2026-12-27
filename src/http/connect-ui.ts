@@ -1534,7 +1534,7 @@ export function renderConnectPortalHtml(config: PcmConfig): string {
   </section>
 
   <footer>
-    <span>Zodi0 PCM · v3.0.0</span>
+    <span>Zodi0 PCM · v4.0.0</span>
     <span><code>OAuth 2.1</code> · <code>PKCE S256</code> · <code>Streamable HTTP</code></span>
   </footer>
 </div>

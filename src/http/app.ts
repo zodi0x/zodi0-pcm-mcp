@@ -68,7 +68,7 @@ export function createPcmHttpServer(configOverrides?: Partial<PcmConfig>): PcmHt
         sendJson(res, ok ? 200 : 503, {
           status: ok ? 'ready' : 'unavailable',
           service: 'zodi0-pcm-mcp',
-          version: '3.0.0',
+          version: '4.0.0',
           schema_version: schema?.current_version ?? 0,
           tool_profile: config.toolProfile,
         });

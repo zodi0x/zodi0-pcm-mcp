@@ -1,4 +1,4 @@
-# Zodi0 PCM — MCP Server (v3)
+# Zodi0 PCM — MCP Server (v4)
 
 A production-oriented, self-hosted **Model Context Protocol (MCP)** server implementing **Zodi0 Persistent Context Manager (PCM)** and **Task Maxer**: durable task/project state, structured decisions, memories, artifacts, runtime routes, capability observations, knowledge navigation, and bounded context bundles that survive conversations, model swaps, process restarts, and serverless sleep/wake cycles.
 

@@ -31,7 +31,7 @@ test('MCP stdio client handshakes, exposes 32 tools, persists across restart, an
   let c2: Client | null = null;
   try {
     const t1 = new StdioClientTransport({ command: process.execPath, args: [serverEntry, '--transport', 'stdio'], env: envVars });
-    c1 = new Client({ name: 'stdio-test-1', version: '3.0.0' }, { capabilities: {} });
+    c1 = new Client({ name: 'stdio-test-1', version: '4.0.0' }, { capabilities: {} });
     await c1.connect(t1);
 
     const tools = await c1.listTools();
@@ -57,7 +57,7 @@ test('MCP stdio client handshakes, exposes 32 tools, persists across restart, an
 
     // Restart process against same PCM_DATA_DIR
     const t2 = new StdioClientTransport({ command: process.execPath, args: [serverEntry, '--transport', 'stdio'], env: envVars });
-    c2 = new Client({ name: 'stdio-test-2', version: '3.0.0' }, { capabilities: {} });
+    c2 = new Client({ name: 'stdio-test-2', version: '4.0.0' }, { capabilities: {} });
     await c2.connect(t2);
 
     const resumedProj = parseToolResult(await c2.callTool({ name: 'pcm_project_get', arguments: { id: projectId } }));

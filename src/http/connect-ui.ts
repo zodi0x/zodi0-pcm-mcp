@@ -693,7 +693,8 @@ export function renderConnectPortalHtml(config: PcmConfig): string {
   .accordion > summary{
     list-style:none;cursor:pointer;padding:15px 20px;
     display:flex;align-items:center;justify-content:space-between;gap:12px;
-    user-select:none;transition:background .15s;
+    user-select:none;border-bottom:1px solid transparent;
+    transition:background .15s,border-color .22s ease;
   }
   .accordion > summary:hover{background:var(--subtle)}
   .accordion > summary::-webkit-details-marker{display:none}
@@ -702,11 +703,37 @@ export function renderConnectPortalHtml(config: PcmConfig): string {
   .summary-desc{font-size:12.5px;color:var(--muted)}
   .summary-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
   .chevron{
-    width:16px;height:16px;color:var(--muted);transition:transform .2s ease;flex-shrink:0;
+    width:16px;height:16px;color:var(--muted);flex-shrink:0;
   }
   .accordion[open] > summary .chevron{transform:rotate(180deg)}
-  .accordion[open] > summary{border-bottom:1px solid var(--line)}
-  .accordion-body{padding:16px 20px 18px}
+  .accordion[open] > summary{border-bottom-color:var(--line)}
+  .accordion::details-content{
+    interpolate-size:allow-keywords;
+    overflow:clip;
+    contain:layout;
+    opacity:1;
+  }
+  .accordion:not([open])::details-content{
+    block-size:0;
+    opacity:0;
+  }
+  .accordion-body{
+    padding:16px 20px 18px;
+    opacity:1;transform:translateY(0);
+  }
+  .accordion:not([open]) > .accordion-body{
+    opacity:0;transform:translateY(-4px);
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .chevron{transition:transform .26s cubic-bezier(.22,1,.36,1)}
+    .accordion::details-content{
+      transition:block-size .3s cubic-bezier(.22,1,.36,1),opacity .22s ease,content-visibility .3s,display .3s;
+      transition-behavior:allow-discrete;
+    }
+    .accordion-body{
+      transition:opacity .24s ease,transform .28s cubic-bezier(.22,1,.36,1);
+    }
+  }
 
   /* Segmented Control */
   .segmented{

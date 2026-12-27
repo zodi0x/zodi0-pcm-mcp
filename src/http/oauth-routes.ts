@@ -155,10 +155,26 @@ export function renderConsentPage(params: {
     font-size:12px;color:var(--muted);
   }
   details.scopes summary{cursor:pointer;user-select:none;font-weight:500}
+  details.scopes::details-content{
+    interpolate-size:allow-keywords;
+    overflow:clip;
+    contain:layout;
+    opacity:1;
+  }
+  details.scopes:not([open])::details-content{
+    block-size:0;
+    opacity:0;
+  }
   details.scopes code{
     display:block;margin-top:6px;padding:7px 9px;border-radius:7px;
     background:var(--subtle);border:1px solid var(--line);color:var(--text-secondary);
     font:500 11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    details.scopes::details-content{
+      transition:block-size .26s cubic-bezier(.22,1,.36,1),opacity .2s ease,content-visibility .26s,display .26s;
+      transition-behavior:allow-discrete;
+    }
   }
 </style>
 </head>

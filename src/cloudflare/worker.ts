@@ -715,7 +715,9 @@ export class PcmDurableObject extends DurableObject<CloudflareEnv> {
     request: Request,
     url: URL,
     config: PcmConfig,
-    authService: AuthService
+    authService: AuthService,
+    db: SqliteDatabase,
+    logger: StderrLogger
   ): Promise<Response | null> {
     const method = request.method.toUpperCase();
     const pathname = url.pathname;
@@ -778,6 +780,27 @@ export class PcmDurableObject extends DurableObject<CloudflareEnv> {
         namespace: auth.namespaceId,
         csrf_token: auth.csrfToken,
       });
+    }
+
+    if (method === 'POST' && pathname === '/api/admin/export') {
+      if (!requireCsrfIfCookie(request, auth)) {
+        return jsonResponse(403, { error: 'csrf_invalid', error_description: 'Missing or invalid X-CSRF-Token' });
+      }
+      const service = new PcmService(db, config, logger, {
+        namespace: auth.namespaceId,
+        exposeHostPaths: false,
+        actorIdentity: { display: auth.email ?? 'admin', auth_method: auth.viaCookie ? 'system' : 'api_key' },
+      });
+      const snapshot = service.snapshotExportInline({ label: 'download' });
+      const headers = new Headers();
+      applySecurityHeaders(headers, false);
+      headers.set('Content-Type', 'application/json; charset=utf-8');
+      headers.set(
+        'Content-Disposition',
+        `attachment; filename="${snapshot.filename.replace(/[^a-zA-Z0-9_.-]/g, '_')}"`
+      );
+      headers.set('Cache-Control', 'no-store');
+      return new Response(snapshot.body, { status: 200, headers });
     }
 
     if (method === 'GET' && pathname === '/api/admin/sessions') {
@@ -1194,7 +1217,7 @@ export class PcmDurableObject extends DurableObject<CloudflareEnv> {
       const oauthResp = await this.handleOAuth(request, url, config, authService);
       if (oauthResp) return oauthResp;
 
-      const adminResp = await this.handleAdmin(request, url, config, authService);
+      const adminResp = await this.handleAdmin(request, url, config, authService, db, logger);
       if (adminResp) return adminResp;
 
       const mcpResp = await this.handleMcp(request, url, { config, db, authService, logger });
